@@ -1,163 +1,47 @@
-# Ciao Claudia! 👋
+# Ciao Claudia
 
-A beautiful Next.js application that lets you interact with Claudia in two special ways:
+A small Next.js app, in English and Italian, for Claudia:
 
-1. **Talk with Claudia** - Chat with Claudia and receive wisdom from her database
-2. **Take a Pic with Claudia** - Capture photos with Claudia's silhouette overlay
+- **Stories** (`/chat`): shows random stories from MongoDB. Visitors can send their own, which arrive by email through Formspree.
+- **Camera** (`/camera`): takes a photo with Claudia in it, to download or save to the gallery.
+- **Gallery** (`/gallery`): the saved photos, stored on Cloudinary and listed in MongoDB.
 
-## Features
+## Setup
 
-### 🗣️ Chat with Claudia
-
-- Beautiful chat interface with Claudia
-- Click the "Get Message from Claudia" button to receive random wisdom
-- Messages are fetched from a simulated database (easily connectable to MongoDB)
-- Real-time message display with timestamps
-- Loading animations and smooth interactions
-
-### 📸 Take a Pic with Claudia
-
-- Embedded camera functionality using your device's camera
-- Claudia's silhouette overlay on the camera view
-- Switch between front and back cameras
-- Capture photos with Claudia's silhouette included
-- Download your photos with Claudia
-- Retake functionality for perfect shots
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-- A modern web browser with camera access
-
-### Installation
-
-1. Clone the repository:
-
-```bash
-git clone <your-repo-url>
-cd ciao-claudia
-```
-
-2. Install dependencies:
+Requires Node.js 20.6 or newer.
 
 ```bash
 npm install --legacy-peer-deps
 ```
 
-3. Run the development server:
+Create `.env.local` (git ignores it, never commit it):
 
 ```bash
-npm run dev
+MONGODB_URI=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
+Set the same four variables in the hosting settings.
 
-## Usage
-
-### Landing Page
-
-- Visit the home page to see the beautiful greeting
-- Choose between "Talk with Claudia" or "Take a Pic with Claudia"
-
-### Chat Feature
-
-- Click "Talk with Claudia" to enter the chat
-- Press the "Get Message from Claudia" button to receive wisdom
-- Messages appear in a beautiful chat bubble format
-- Each message shows the time it was received
-
-### Camera Feature
-
-- Click "Take a Pic with Claudia" to access the camera
-- Allow camera permissions when prompted
-- Position yourself next to Claudia's silhouette
-- Click "Take Photo" to capture the moment
-- Use "Switch Camera" to toggle between front/back cameras
-- Download your photo or retake if needed
-
-## MongoDB Integration
-
-The app is set up to work with MongoDB for storing Claudia's messages. Currently, it uses a simulated database with sample messages. To connect to a real MongoDB database:
-
-1. Set up a MongoDB database
-2. Add your MongoDB URI to environment variables:
+## Commands
 
 ```bash
-MONGODB_URI=your_mongodb_connection_string
-```
-
-3. Uncomment the MongoDB connection code in `src/app/api/messages/route.ts`
-
-## Technology Stack
-
-- **Frontend**: Next.js 15, React 19, TypeScript
-- **Styling**: Tailwind CSS
-- **Camera**: react-webcam
-- **Database**: MongoDB (ready for integration)
-- **Icons**: Custom SVG icons
-
-## Project Structure
-
-```
-src/
-├── app/
-│   ├── api/
-│   │   └── messages/
-│   │       └── route.ts          # API endpoint for messages
-│   ├── chat/
-│   │   └── page.tsx              # Chat with Claudia page
-│   ├── camera/
-│   │   └── page.tsx              # Camera with Claudia page
-│   ├── layout.tsx                # Root layout
-│   ├── page.tsx                  # Landing page
-│   └── globals.css               # Global styles
-```
-
-## Customization
-
-### Adding More Messages
-
-Edit the `claudiaMessages` array in `src/app/api/messages/route.ts` to add more wisdom from Claudia.
-
-### Styling
-
-The app uses Tailwind CSS for styling. You can customize colors, fonts, and layouts by modifying the CSS classes.
-
-### Claudia's Silhouette
-
-The silhouette is created using SVG in the camera component. You can modify the SVG paths to change Claudia's appearance.
-
-## Browser Compatibility
-
-- Chrome/Chromium (recommended)
-- Firefox
-- Safari
-- Edge
-
-**Note**: Camera functionality requires HTTPS in production or localhost for development.
-
-## Deployment
-
-The app can be deployed to Vercel, Netlify, or any other Next.js-compatible platform:
-
-```bash
+npm run dev      # http://localhost:3000
+npm run lint
 npm run build
 npm start
 ```
 
-## Contributing
+The camera only works over HTTPS or on localhost.
 
-Feel free to contribute to make Claudia even more amazing! Some ideas:
+## Stories
 
-- Add more message categories
-- Implement voice messages
-- Add filters to the camera
-- Create a photo gallery
-- Add animations and effects
+The stories live in `claudiate-en.json` and `claudiate-it.json`. To load them into the database:
 
-## License
+```bash
+npm run populate-bilingual
+```
 
-Made with ❤️ for Claudia
+This deletes every story in the database that `MONGODB_URI` points to, then inserts the ones from the two files.

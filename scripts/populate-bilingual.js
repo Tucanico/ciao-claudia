@@ -15,9 +15,11 @@ const italianStories = italianStoriesData.claudiate || italianStoriesData;
 const englishStories = englishStoriesData.claudiate || englishStoriesData;
 
 // MongoDB connection string - use environment variable
-const MONGODB_URI =
-  process.env.MONGODB_URI ||
-  "mongodb+srv://Claudia:Claudia1@cluster0.zt4gj7q.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+const MONGODB_URI = process.env.MONGODB_URI;
+if (!MONGODB_URI) {
+  console.error("MONGODB_URI is not set. Add it to .env.local.");
+  process.exit(1);
+}
 
 async function populateDatabase() {
   const client = new MongoClient(MONGODB_URI);

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
+import { GALLERY_FOLDER, parseJpegDataUrl } from "@/lib/gallery";
 
 // Configure Cloudinary
 cloudinary.config({
@@ -14,26 +15,6 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    console.log("=== UPLOAD API CALLED ===");
-
-    // Debug: Log ALL environment variables
-    console.log(
-      "ALL ENV VARS:",
-      Object.keys(process.env).filter((key) => key.includes("CLOUDINARY"))
-    );
-    console.log("Raw values:", {
-      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-      api_key: process.env.CLOUDINARY_API_KEY,
-      api_secret: process.env.CLOUDINARY_API_SECRET,
-    });
-
-    // Debug: Log environment variables (remove in production)
-    console.log("Environment check:", {
-      cloud_name: process.env.CLOUDINARY_CLOUD_NAME ? "SET" : "NOT SET",
-      api_key: process.env.CLOUDINARY_API_KEY ? "SET" : "NOT SET",
-      api_secret: process.env.CLOUDINARY_API_SECRET ? "SET" : "NOT SET",
-    });
-
     // Check if Cloudinary is configured
     if (
       !process.env.CLOUDINARY_CLOUD_NAME ||
@@ -49,9 +30,10 @@ export async function POST(request: NextRequest) {
 
     const { imageData } = await request.json();
 
-    if (!imageData) {
+    const image = parseJpegDataUrl(imageData);
+    if (!image) {
       return NextResponse.json(
-        { error: "Image data is required" },
+        { error: "A JPEG image of at most 4 MB is required" },
         { status: 400 }
       );
     }
@@ -59,8 +41,8 @@ export async function POST(request: NextRequest) {
     console.log("Attempting to upload image to Cloudinary...");
 
     // Upload image to Cloudinary
-    const result = await cloudinary.uploader.upload(imageData, {
-      folder: "ciao-claudia/gallery",
+    const result = await cloudinary.uploader.upload(image, {
+      folder: GALLERY_FOLDER,
       resource_type: "image",
       quality: "auto",
       fetch_format: "auto",

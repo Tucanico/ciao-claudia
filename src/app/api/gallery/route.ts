@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { MongoClient } from "mongodb";
+import { isGalleryImageUrl } from "@/lib/gallery";
 
 // MongoDB connection string - use environment variable
 const MONGODB_URI = process.env.MONGODB_URI || "";
@@ -59,9 +60,9 @@ export async function POST(request: NextRequest) {
   try {
     const { url } = await request.json();
 
-    if (!url) {
+    if (!isGalleryImageUrl(url)) {
       return NextResponse.json(
-        { error: "Image URL is required" },
+        { error: "A gallery image URL is required" },
         { status: 400 }
       );
     }
