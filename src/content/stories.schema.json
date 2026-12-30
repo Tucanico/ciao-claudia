@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Stories",
+  "description": "Describes stories.json. The admin site builds its form from it. x-multiline: long text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stories"],
+  "properties": {
+    "stories": {
+      "title": "Stories",
+      "description": "Shown in random order. Every story needs both languages.",
+      "type": "array",
+      "items": {
+        "title": "Story",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["it", "en"],
+        "properties": {
+          "it": {
+            "title": "Italian",
+            "type": "string",
+            "pattern": "\\S",
+            "x-multiline": true
+          },
+          "en": {
+            "title": "English",
+            "type": "string",
+            "pattern": "\\S",
+            "x-multiline": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { MongoClient } from "mongodb";
 import { v2 as cloudinary } from "cloudinary";
+import content from "@/content/stories.json";
 import { handleStatus, StatusError } from "@/lib/status";
 
 export const dynamic = "force-dynamic";
@@ -25,10 +26,9 @@ export async function GET(request: Request) {
 
   const response = await handleStatus(request, {
     env,
+    stories: content.stories.length,
     services: {
       pingDatabase: async () => (await database()).command({ ping: 1 }),
-      countStories: async () =>
-        (await database()).collection("stories").countDocuments(),
       countPhotos: async () =>
         (await database()).collection("gallery").countDocuments(),
       cloudinaryUsage: async () => {

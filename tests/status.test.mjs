@@ -22,7 +22,6 @@ async function ask({
   const logs = [];
   const fakes = {
     pingDatabase: async () => ({ ok: 1 }),
-    countStories: async () => 40,
     countPhotos: async () => 34,
     cloudinaryUsage: async () => ({ credits: { usage: 5, limit: 25 } }),
     ...services,
@@ -39,6 +38,7 @@ async function ask({
           () => (calls.push(name), run()),
         ])
       ),
+      stories: 20,
       timeoutMs: 200,
       log: (message) => logs.push(message),
     }
@@ -93,7 +93,7 @@ test("everything fine: the whole answer", async () => {
       {
         title: "Content",
         items: [
-          { id: "stories", label: "Stories", value: 40 },
+          { id: "stories", label: "Stories", value: 20 },
           { id: "photos", label: "Photos in the gallery", value: 34 },
         ],
       },
@@ -135,25 +135,25 @@ test("Cloudinary down: the rest is reported, and no secret gets out", async () =
   assert.equal(items["cloudinary-credits"].level, "unknown");
   assert.deepEqual(body.usage, []);
   assert.equal(items.database.level, "ok");
-  assert.equal(items.stories.value, 40);
+  assert.equal(items.photos.value, 34);
   assert.doesNotMatch(text, /Invalid|fake-api/);
   assert.match(logs, /Invalid api_key \*\*\*/);
   assert.doesNotMatch(logs, /fake-api/);
 });
 
-test("database down: the counts are unknown, Cloudinary is still reported", async () => {
+test("database down: the photos are unknown, the rest is still reported", async () => {
   const down = async () => {
     throw Object.assign(new Error(`cannot reach ${env.MONGODB_URI}`), {
       name: "MongoServerSelectionError",
     });
   };
   const { status, body, items, text, logs } = await ask({
-    services: { pingDatabase: down, countStories: down, countPhotos: down },
+    services: { pingDatabase: down, countPhotos: down },
   });
   assert.equal(status, 200);
   assert.equal(items.database.level, "error");
   assert.equal(items.database.detail, "unreachable");
-  assert.equal(items.stories.level, "unknown");
+  assert.equal(items.stories.value, 20);
   assert.equal(items.photos.level, "unknown");
   assert.equal(items.cloudinary.level, "ok");
   assert.equal(body.usage.length, 1);
@@ -169,5 +169,5 @@ test("services too slow: each is cut off, all at the same time", async () => {
   assert.equal(status, 200);
   assert.equal(items.database.detail, "timeout");
   assert.equal(items.cloudinary.detail, "timeout");
-  assert.equal(items.stories.value, 40);
+  assert.equal(items.photos.value, 34);
 });

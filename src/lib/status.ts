@@ -27,7 +27,6 @@ interface Usage {
 
 export interface StatusServices {
   pingDatabase: () => Promise<unknown>;
-  countStories: () => Promise<number>;
   countPhotos: () => Promise<number>;
   cloudinaryUsage: () => Promise<{
     credits?: { usage?: number; limit?: number };
@@ -37,6 +36,7 @@ export interface StatusServices {
 export interface StatusOptions {
   env: Record<string, string | undefined>;
   services: StatusServices;
+  stories: number;
   timeoutMs?: number;
   log?: (message: string) => void;
 }
@@ -122,6 +122,7 @@ export async function handleStatus(
   {
     env,
     services,
+    stories,
     timeoutMs = CHECK_TIMEOUT_MS,
     log = console.error,
   }: StatusOptions
@@ -151,9 +152,8 @@ export async function handleStatus(
     }
   }
 
-  const [database, stories, photos, cloudinary] = await Promise.all([
+  const [database, photos, cloudinary] = await Promise.all([
     check("database", services.pingDatabase),
-    check("stories", services.countStories),
     check("photos", services.countPhotos),
     check("cloudinary", services.cloudinaryUsage),
   ]);
@@ -205,7 +205,7 @@ export async function handleStatus(
       {
         title: "Content",
         items: [
-          countItem("stories", "Stories", stories),
+          { id: "stories", label: "Stories", value: stories },
           countItem("photos", "Photos in the gallery", photos),
         ],
       },

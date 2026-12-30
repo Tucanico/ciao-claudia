@@ -2,7 +2,7 @@
 
 A small Next.js app, in English and Italian, for Claudia:
 
-- **Stories** (`/chat`): shows random stories from MongoDB. Visitors can send their own, which arrive by email through Formspree.
+- **Stories** (`/chat`): shows random stories. Visitors can send their own, which arrive by email through Formspree.
 - **Camera** (`/camera`): takes a photo with Claudia in it, to download or save to the gallery.
 - **Gallery** (`/gallery`): the saved photos, stored on Cloudinary and listed in MongoDB.
 
@@ -46,14 +46,8 @@ The deployed version comes from Vercel's system environment variables, which mus
 
 ## Keeping the database awake
 
-Atlas pauses a free cluster after 30 days without connections. The cron job in `vercel.json` calls `/api/messages` every Monday, which opens one. Vercel only runs it on the production deployment.
+Atlas pauses a free cluster after 30 days without connections. The cron job in `vercel.json` calls `/api/gallery` every Monday, which opens one. Vercel only runs it on the production deployment.
 
 ## Stories
 
-The stories live in `claudiate-en.json` and `claudiate-it.json`. To load them into the database:
-
-```bash
-npm run populate-bilingual
-```
-
-This deletes every story in the database that `MONGODB_URI` points to, then inserts the ones from the two files.
+The stories live in `src/content/stories.json`, each in Italian and English. They are edited from the admin site, which commits to `main` here, or by hand. `src/content/stories.schema.json` tells the admin which fields to show.

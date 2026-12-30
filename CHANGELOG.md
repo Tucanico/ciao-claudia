@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 14:31 — feat(stories): stories in a file, editable from the admin site
+
+The 20 stories, each in Italian and English, move from MongoDB to `src/content/stories.json`, so the admin site's content editor can add, change, delete and restore them. `/api/messages` answers the same as before and no longer depends on the database. The status endpoint counts each story once instead of once per language.
+
+Removed the two old story files, which had fallen behind the database, and the script that would have overwritten it with them. The weekly cron job now calls `/api/gallery`, because `/api/messages` no longer opens a database connection.
+
 ## 2026-12-30 14:25 — chore(cron): weekly request that keeps the database awake
 
 Atlas pauses a free cluster after 30 days without connections. A Vercel cron job now calls `/api/messages`, which reads from the database, every Monday between 05:00 and 06:00 UTC, so the app doesn't depend on visits to stay online.
