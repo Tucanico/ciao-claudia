@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 14:25 — chore(cron): weekly request that keeps the database awake
+
+Atlas pauses a free cluster after 30 days without connections. A Vercel cron job now calls `/api/messages`, which reads from the database, every Monday between 05:00 and 06:00 UTC, so the app doesn't depend on visits to stay online.
+
 ## 2026-12-30 14:11 — feat(status): status endpoint for the admin site
 
 `GET /api/status` reports whether MongoDB and Cloudinary answer, the Cloudinary credits used, and the number of stories and photos, so the admin site can show the app without code written for it. It needs `STATUS_TOKEN` and never answers without one. Every check has a 4 second limit and they run together, so a service that hangs doesn't hide the rest. Database storage is left out because MongoDB doesn't report the plan's limit. First tests in the repo: `npm test`.

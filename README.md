@@ -44,6 +44,10 @@ The camera only works over HTTPS or on localhost.
 
 The deployed version comes from Vercel's system environment variables, which must be exposed in the project settings.
 
+## Keeping the database awake
+
+Atlas pauses a free cluster after 30 days without connections. The cron job in `vercel.json` calls `/api/messages` every Monday, which opens one. Vercel only runs it on the production deployment.
+
 ## Stories
 
 The stories live in `claudiate-en.json` and `claudiate-it.json`. To load them into the database:
