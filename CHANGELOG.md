@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 14:11 — feat(status): status endpoint for the admin site
+
+`GET /api/status` reports whether MongoDB and Cloudinary answer, the Cloudinary credits used, and the number of stories and photos, so the admin site can show the app without code written for it. It needs `STATUS_TOKEN` and never answers without one. Every check has a 4 second limit and they run together, so a service that hangs doesn't hide the rest. Database storage is left out because MongoDB doesn't report the plan's limit. First tests in the repo: `npm test`.
+
 ## 2026-12-30 13:04 — chore(deps): upgrade mongodb to 7.10.1 and patch indirect packages
 
 `mongodb` 6 had a critical published vulnerability that is only fixed in version 7, which needs Node.js 20.19 or newer. `npm audit fix` also updated the indirect packages with known fixes, such as `sharp` and `lodash`. What remains in production is the `postcss` bundled inside Next.js, fixed in Next.js 16.

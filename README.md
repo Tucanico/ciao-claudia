@@ -21,20 +21,28 @@ MONGODB_URI=
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
+STATUS_TOKEN=
 ```
 
-Set the same four variables in the hosting settings.
+Set the same variables in the hosting settings. `STATUS_TOKEN` is only needed for the status endpoint.
 
 ## Commands
 
 ```bash
 npm run dev      # http://localhost:3000
 npm run lint
+npm test         # needs Node.js 22.18 or newer
 npm run build
 npm start
 ```
 
 The camera only works over HTTPS or on localhost.
+
+## Status endpoint
+
+`GET /api/status`, with the header `Authorization: Bearer <STATUS_TOKEN>`, tells the admin site how the app is doing: MongoDB, Cloudinary and its credits, and the number of stories and photos. Without a `STATUS_TOKEN` set it only answers 503. The answer follows [this format](https://github.com/Tucanico/tucanico-dev/blob/main/docs/status-format.md).
+
+The deployed version comes from Vercel's system environment variables, which must be exposed in the project settings.
 
 ## Stories
 
