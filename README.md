@@ -8,7 +8,7 @@ A small Next.js app, in English and Italian, for Claudia:
 
 ## Setup
 
-Requires Node.js 20.6 or newer.
+Requires Node.js 20.19 or newer.
 
 ```bash
 npm install --legacy-peer-deps
